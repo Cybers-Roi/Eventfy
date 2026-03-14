@@ -194,7 +194,14 @@ export default function AuthScreen() {
             autoCapitalize="none"
           />
           {opts?.secure && (
-            <Pressable onPress={() => setShowPassword(!showPassword)} style={styles.eyeBtn} hitSlop={12}>
+            <Pressable
+              onPress={() => setShowPassword(!showPassword)}
+              style={styles.eyeBtn}
+              hitSlop={12}
+              accessibilityRole="button"
+              accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+              accessibilityHint="Toggles the visibility of the password text"
+            >
               <View style={styles.eyeIcon}>
                 <Ionicons name={showPassword ? 'eye' : 'eye-off'} size={16} color={colors.muted} />
               </View>
